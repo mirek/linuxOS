@@ -1,0 +1,4 @@
+#ifndef ASDBCTL_VERSION_H
+#define ASDBCTL_VERSION_H
+#define ASDBCTL_VERSION "0.1.0"
+#endif

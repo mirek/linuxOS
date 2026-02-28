@@ -1,0 +1,5 @@
+# Apple Studio Display (vendor 05ac, product 1114): grant the active local
+# user read/write access to the hidraw device via systemd-logind ACLs.
+# This is what lets the asdbctl daemon (running as a user-session service)
+# open /dev/hidraw* without sudo.
+KERNEL=="hidraw*", ATTRS{idVendor}=="05ac", ATTRS{idProduct}=="1114", TAG+="uaccess"

@@ -1,0 +1,10 @@
+# Upstream clones (managed by the top-level Makefile, not part of this repo)
+xremap/
+
+# Editor / OS cruft
+*.swp
+*.swo
+*~
+.DS_Store
+.idea/
+.vscode/

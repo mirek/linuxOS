@@ -1,0 +1,7 @@
+{
+  "uuid": "linuxOS-asdbctl@mirek.github.io",
+  "name": "asdbctl Brightness OSD",
+  "description": "Shows GNOME's native brightness overlay when the asdbctl daemon adjusts Apple Studio Display brightness. Companion to asdbctl (https://github.com/mirek/linuxOS), which must be installed separately to drive the display over USB HID. Without the daemon this extension does nothing on its own.",
+  "shell-version": ["45", "46", "47", "48", "49"],
+  "url": "https://github.com/mirek/linuxOS"
+}

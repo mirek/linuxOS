@@ -1,0 +1,7 @@
+keymap:
+  - name: Apple Studio Display brightness
+    remap:
+      KEY_BRIGHTNESSDOWN:
+        launch: ["/usr/local/bin/asdbctl", "down"]
+      KEY_BRIGHTNESSUP:
+        launch: ["/usr/local/bin/asdbctl", "up"]
