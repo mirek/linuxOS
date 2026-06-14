@@ -9,7 +9,8 @@ If you've migrated from a Mac (or you're dual-driving one), this repo aims to ma
 | | |
 |---|---|
 | [`asdbctl/`](asdbctl/) | Self-contained C daemon + GNOME extension that drives the Apple Studio Display's brightness over USB HID and renders GNOME's native OSD. Has its own README and license; can be published independently. |
-| [`xremap.yaml`](xremap.yaml) | Key remapping config consumed by [xremap](https://github.com/xremap/xremap) — Cmd→Ctrl globally, Cmd+C/V in the terminal, and brightness keys wired to `asdbctl`. |
+| [`ddcbctl/`](ddcbctl/) | Sibling of `asdbctl` for any **DDC/CI** display — external monitors and AIO internal panels with no `/sys/class/backlight` (e.g. a 2012 iMac panel under nouveau). Drives VCP `0x10` over I²C; reuses asdbctl's OSD extension. Zero deps. |
+| [`xremap.yaml`](xremap.yaml) | Key remapping config consumed by [xremap](https://github.com/xremap/xremap) — Cmd→Ctrl globally, Cmd+C/V in the terminal, and brightness keys wired to `asdbctl` (or `ddcbctl`). |
 | [`Makefile`](Makefile) | Builds and installs xremap from source as a systemd user service. |
 | [`AGENTS.md`](AGENTS.md) | Project notes / architecture reference, picked up by AI coding assistants (Claude Code, Codex, etc.). |
 
@@ -22,11 +23,15 @@ If you've migrated from a Mac (or you're dual-driving one), this repo aims to ma
 ## Quick start
 
 ```sh
-# 1. Brightness control + native OSD for the Apple Studio Display
+# 1. Brightness control + native OSD.
+#    For an Apple Studio Display (USB HID):
 cd asdbctl
 make install        # prompts for sudo internally for the root-owned bits
 make enable         # start the daemon and enable the GNOME extension
 cd ..
+#    ...or for a DDC/CI display — external monitor or AIO internal panel
+#    (reuses asdbctl's OSD extension, so install that too for the overlay):
+# cd ddcbctl && make install && make enable && cd ..
 
 # 2. Key remapping (Cmd→Ctrl globally, Cmd+C/V in terminal, F1/F2 → brightness)
 make xremap-install
@@ -48,7 +53,7 @@ sudo reboot
 
 ## Repo layout philosophy
 
-The [`asdbctl/`](asdbctl/) subdirectory is intentionally self-contained — its own Makefile, README, and license — so it can be packaged or upstreamed without dragging the rest of this repo along. Anything that's broadly useful belongs there or in its own subdirectory; the top level just glues them together with config and a thin install Makefile.
+The [`asdbctl/`](asdbctl/) and [`ddcbctl/`](ddcbctl/) subdirectories are intentionally self-contained — their own Makefile, README, and license — so they can be packaged or upstreamed without dragging the rest of this repo along. Pick the one that matches your hardware: `asdbctl` for an Apple Studio Display (USB HID), `ddcbctl` for anything that speaks DDC/CI (external monitors, AIO internal panels). Anything that's broadly useful belongs in its own subdirectory; the top level just glues them together with config and a thin install Makefile.
 
 ## License
 

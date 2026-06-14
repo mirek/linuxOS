@@ -1,0 +1,6 @@
+# Grant the active local user read/write to the i2c buses that belong to a
+# display controller (PCI class 0x03xxxx), so the ddcbctl daemon (a user-session
+# service) can speak DDC/CI without sudo. Non-display i2c buses (SMBus, etc.)
+# are intentionally left untouched. Mirrors ddcutil's 60-ddcutil-i2c.rules so
+# ddcbctl works whether or not ddcutil is installed.
+SUBSYSTEM=="i2c-dev", KERNEL=="i2c-[0-9]*", ATTRS{class}=="0x03*", TAG+="uaccess"
